@@ -58,8 +58,8 @@ These are the main pieces my setup uses (install what you need):
 
 3. Copy wallpapers (optional):
    ```sh
-   mkdir -p ~/.local/share/wallpapers
-   cp -r wallpaper/* ~/.local/share/wallpapers/
+   mkdir -p ~/.local/share/mango/wallpapers
+   cp -r wallpaper/* ~/.local/share/mango/wallpapers/
    ```
 
 4. Make scripts executable (if needed):
