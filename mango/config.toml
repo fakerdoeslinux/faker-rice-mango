@@ -1,0 +1,500 @@
+# =============================================================================
+#  Monochrome Mango — MangoWM-compatible configuration
+# =============================================================================
+#  This file is valid for both upstream MangoWM (C) and `mango-rs` (Rust).
+#  Upstream accepts `true`/`false` here; it maps them to 1/0 internally.
+#  Copy to ~/.config/mango/config.toml (or symlink this file).
+# =============================================================================
+
+[global]
+
+# --- Monochrome palette ------------------------------------------------------
+#  Pure black, white and neutral grays. No accent colours, ever.
+root_color         = 0x000000ff
+border_color       = 0x222222ff
+focus_color        = 0xffffffff
+urgent_color       = 0xffffffff
+scratchpad_color   = 0xaaaaaaff
+global_color       = 0xffffffff
+maximized_screen_color = 0xffffffff
+
+# --- Sharp geometry ----------------------------------------------------------
+border_radius      = 0
+no_radius_when_single = true
+border_px          = 1
+gap_inner_horizontal = 0
+gap_inner_vertical   = 0
+gap_outer_horizontal = 0
+gap_outer_vertical   = 0
+smart_gaps         = false
+no_border_when_single = false
+
+# --- Exactly four tags -------------------------------------------------------
+tag_num            = 4
+
+# --- Effects off, motion off ------------------------------------------------
+#  Sharp, instant, monochrome: no blur, no shadows, no transitions anywhere.
+#  Every animation duration is zero so tags, windows, and layers snap.
+blur               = false
+blur_layer         = false
+shadows            = false
+layer_shadows      = false
+shadow_only_floating = false
+focused_opacity    = 1.0
+unfocused_opacity  = 1.0
+
+animations         = false
+layer_animations   = false
+animation_type_open  = "slide"
+animation_type_close = "slide"
+animation_fade_in    = false
+animation_fade_out   = false
+animation_duration_move  = 0
+animation_duration_open  = 0
+animation_duration_tag   = 0
+animation_duration_close = 0
+animation_duration_focus = 0
+animation_duration_workspace_overview_open  = 0
+animation_duration_workspace_overview_close = 0
+animation_duration_workspace_overview_move  = 0
+animation_curve_open  = [0.46, 1.0, 0.29, 1]
+animation_curve_move  = [0.46, 1.0, 0.29, 1]
+animation_curve_tag   = [0.46, 1.0, 0.29, 1]
+animation_curve_close = [0.08, 0.92, 0, 1]
+animation_curve_focus = [0.46, 1.0, 0.29, 1]
+
+# --- Layouts -----------------------------------------------------------------
+new_is_master      = true
+default_master_factor = 0.50
+default_master_count  = 1
+scroller_structs   = 20
+scroller_default_proportion = 0.5
+scroller_focus_center = false
+scroller_prefer_center = false
+scroller_default_proportion_single = 1.0
+scroller_proportion_preset = [0.5, 0.8, 1.0]
+dwindle_smart_split = true
+dwindle_drop_simple_split = true
+drag_tile_to_tile  = true
+enable_floating_snap = true
+
+# --- Overview, focus, cursor -------------------------------------------------
+hotarea_size       = 10
+enable_hotarea     = false
+overview_gap_inner = 5
+overview_gap_outer = 24
+xwayland_persistence = true
+focus_on_activate  = true
+sloppy_focus       = false
+warp_cursor        = true
+cursor_size        = 24
+cursor_theme       = "Adwaita"
+single_scratchpad  = true
+scratchpad_width_ratio  = 0.8
+scratchpad_height_ratio = 0.85
+
+# --- Keyboard / pointer ------------------------------------------------------
+repeat_rate        = 25
+repeat_delay       = 600
+numlock_on         = false
+xkb_rules_layout   = "us"
+tap_to_click       = true
+tap_and_drag       = true
+drag_lock          = true
+trackpad_natural_scrolling = false
+mouse_natural_scrolling    = false
+
+# --- Session processes -------------------------------------------------------
+#  `waybar` is the status bar (Waybar config in ~/.config/waybar/).
+#  `mangobar` is kept as an alternative if you want to switch back.
+#  The wallpaper is generated/installed by `mango-wall`.
+exec_once = [
+  "waybar",
+  "swaybg -i ~/.local/share/mango/wallpapers/mono-grid-2560x1080.png -m fill",
+]
+
+[env]
+# Uncomment for fcitx5 users:
+# "QT_IM_MODULE" = "fcitx"
+# "XMODIFIERS" = "@im=fcitx"
+
+[var]
+term = "foot"
+launcher = "rofi -show drun -config ~/.config/mango/rofi/mono.rasi"
+helper = "~/.config/mango/scripts"
+
+# =============================================================================
+#  Menus — the Omarchy planes
+# =============================================================================
+[bind.default]
+
+"SUPER+Space"            = "spawn,$launcher"
+"SUPER+Alt+Space"        = "spawn,rofi -show drun -show-icons -config ~/.config/mango/rofi/mono.rasi"
+"SUPER+Escape"           = "spawn,$helper/system-menu.sh"
+"SUPER+Ctrl+L"           = "spawn,swaylock -f -c 000000"
+"SUPER+K"                = "spawn,$helper/show-keys.sh"
+"SUPER+Alt+K"            = "spawn,$helper/show-tmux-keys.sh"
+"SUPER+Ctrl+K"           = "spawn,$helper/show-herdr-keys.sh"
+"SUPER+I"                = "switch_keyboard_layout"
+"SUPER+Shift+I"          = "switch_keyboard_layout,0"
+"SUPER+Ctrl+R"           = "reload_config"
+
+# =============================================================================
+#  Windows and focus
+# =============================================================================
+"SUPER+W"                = "killclient"
+"SUPER+Q"                = "killclient"
+"SUPER+M"                = "minimized"
+"SUPER+T"                = "togglefloating"
+"SUPER+J"                = "dwindle_toggle_split_direction"
+"SUPER+O"                = "toggleglobal"
+"SUPER+F"                = "togglefullscreen"
+"SUPER+Alt+F"            = "togglemaximizescreen"
+"SUPER+Ctrl+F"           = "togglefakefullscreen"
+"SUPER+Left"             = "focusdir,left"
+"SUPER+Right"            = "focusdir,right"
+"SUPER+Up"               = "focusdir,up"
+"SUPER+Down"             = "focusdir,down"
+"SUPER+Shift+Left"       = "move_client,left"
+"SUPER+Shift+Right"      = "move_client,right"
+"SUPER+Shift+Up"         = "move_client,up"
+"SUPER+Shift+Down"       = "move_client,down"
+"Alt+Tab"                = "focusstack,next"
+"Alt+Shift+Tab"          = "focusstack,prev"
+
+# =============================================================================
+#  Layouts
+# =============================================================================
+"SUPER+L"                = "switch_layout"
+"SUPER+Alt+L"            = "spawn,mmsg dispatch switch_layout"
+"SUPER+N"                = "switch_layout"
+"SUPER+R"                = "switch_proportion_preset"
+"SUPER+Alt+Left"         = "exchange_client,left"
+"SUPER+Alt+Right"        = "exchange_client,right"
+
+# =============================================================================
+#  Workspaces — four tags, Super+0 goes to the last tag
+# =============================================================================
+"SUPER+1"                = "view,1"
+"SUPER+2"                = "view,2"
+"SUPER+3"                = "view,3"
+"SUPER+4"                = "view,4"
+"SUPER+0"                = "view,4"
+"SUPER+Tab"              = "viewtoright"
+"SUPER+Shift+Tab"        = "viewtoleft"
+"SUPER+Ctrl+Tab"         = "viewprev_have_client"
+"SUPER+Shift+1"          = "tag,1,0"
+"SUPER+Shift+2"          = "tag,2,0"
+"SUPER+Shift+3"          = "tag,3,0"
+"SUPER+Shift+4"          = "tag,4,0"
+"SUPER+Shift+Alt+1"      = "tagsilent,1"
+"SUPER+Shift+Alt+2"      = "tagsilent,2"
+"SUPER+Shift+Alt+3"      = "tagsilent,3"
+"SUPER+Shift+Alt+4"      = "tagsilent,4"
+"SUPER+S"                = "toggle_scratchpad"
+"SUPER+Alt+S"            = "minimized"
+"SUPER+grave"            = "toggle_named_scratchpad,quake,quake,foot -a quake"
+"SUPER+Shift+grave"      = "minimized"
+
+# =============================================================================
+#  Monitors, resizing, groups
+# =============================================================================
+"SUPER+Shift+Ctrl+Left"  = "tagmon,left"
+"SUPER+Shift+Ctrl+Right" = "tagmon,right"
+"SUPER+Shift+Ctrl+Up"    = "tagmon,up"
+"SUPER+Shift+Ctrl+Down"  = "tagmon,down"
+"SUPER+Shift+Alt+Left"   = "tagmon,left"
+"SUPER+Shift+Alt+Right"  = "tagmon,right"
+"Ctrl+Alt+Tab"           = "focusmon,next"
+"Ctrl+Alt+Shift+Tab"     = "focusmon,prev"
+"SUPER+slash"            = "spawn,$helper/monitor-scale.sh next"
+"SUPER+Alt+slash"        = "spawn,$helper/monitor-scale.sh prev"
+"SUPER+Ctrl+Z"           = "spawn,$helper/zoom.sh in"
+"SUPER+Ctrl+Alt+Z"       = "spawn,$helper/zoom.sh reset"
+
+"SUPER+minus"            = "setmfact,-0.03"
+"SUPER+equal"            = "setmfact,+0.03"
+"SUPER+Shift+minus"      = "resizewin,+0,-30"
+"SUPER+Shift+equal"      = "resizewin,+0,+30"
+"SUPER+Alt+minus"        = "setmfact,-0.01"
+"SUPER+Alt+equal"        = "setmfact,+0.01"
+"SUPER+Ctrl+minus"       = "setmfact,-0.08"
+"SUPER+Ctrl+equal"       = "setmfact,+0.08"
+"SUPER+Alt+Home"         = "spawn,$helper/save-width.sh"
+"SUPER+Home"             = "spawn,$helper/save-width.sh restore"
+
+"SUPER+G"                = "groupjoin,right"
+"SUPER+Alt+G"            = "groupleave"
+"SUPER+Alt+Tab"          = "groupfocus,next"
+"SUPER+Alt+Shift+Tab"    = "groupfocus,prev"
+"SUPER+Ctrl+Left"        = "focusdir,left"
+"SUPER+Ctrl+Right"       = "focusdir,right"
+
+# =============================================================================
+#  System panels
+# =============================================================================
+"SUPER+Ctrl+A"           = "spawn,pavucontrol"
+"SUPER+Ctrl+B"           = "spawn,blueman-manager"
+"SUPER+Ctrl+N"           = "spawn,$helper/network-menu.sh"
+"SUPER+Ctrl+D"           = "spawn,$helper/display-menu.sh"
+"SUPER+Ctrl+P"           = "spawn,$helper/power-menu.sh"
+"SUPER+Ctrl+X"           = "spawn,$helper/agents-menu.sh"
+"SUPER+Ctrl+Alt+D"       = "spawn,$helper/calendar.sh"
+"SUPER+Ctrl+Alt+E"       = "spawn,$helper/world-clock.sh"
+"SUPER+Ctrl+1"           = "spawn,$helper/bar-panel.sh 1"
+"SUPER+Ctrl+2"           = "spawn,$helper/bar-panel.sh 2"
+"SUPER+Ctrl+3"           = "spawn,$helper/bar-panel.sh 3"
+"SUPER+Ctrl+4"           = "spawn,$helper/bar-panel.sh 4"
+"SUPER+Ctrl+S"           = "spawn,localsend_app"
+"SUPER+Ctrl+C"           = "spawn,$helper/capture-menu.sh"
+"SUPER+Ctrl+O"           = "spawn,$helper/toggle-menu.sh"
+"SUPER+Ctrl+H"           = "spawn,$helper/hardware-menu.sh"
+"SUPER+Ctrl+E"           = "spawn,rofimoji --action type"
+"SUPER+Ctrl+period"      = "spawn,$helper/transcode.sh"
+
+# =============================================================================
+#  Hardware keys
+# =============================================================================
+"XF86AudioRaiseVolume"   = "spawn,pamixer -i 2"
+"XF86AudioLowerVolume"   = "spawn,pamixer -d 2"
+"XF86AudioMute"          = "spawn,pamixer -t"
+"XF86AudioMicMute"       = "spawn,pamixer --default-source -t"
+"XF86MonBrightnessUp"    = "spawn,brightnessctl s +2%"
+"XF86MonBrightnessDown"  = "spawn,brightnessctl s 2%-"
+"Shift+XF86MonBrightnessUp"   = "spawn,brightnessctl s 100%"
+"Shift+XF86MonBrightnessDown" = "spawn,brightnessctl s 1%"
+"Shift+XF86AudioMute"     = "spawn,$helper/audio-output.sh"
+"XF86AudioNext"          = "spawn,playerctl next"
+"XF86AudioPrev"          = "spawn,playerctl previous"
+"XF86AudioPlay"          = "spawn,playerctl play-pause"
+"Shift+XF86AudioPlay"    = "spawn,$helper/media-source.sh"
+
+# =============================================================================
+#  Launching apps
+# =============================================================================
+"SUPER+Return"           = "spawn,$term"
+"SUPER+Alt+Return"       = "spawn,foot -e tmux new-session -A -s main"
+"SUPER+Ctrl+Return"      = "spawn,foot -e herdr"
+"SUPER+Shift+Return"     = "spawn,librewolf"
+"SUPER+Shift+B"          = "spawn,librewolf"
+"SUPER+Shift+Alt+B"      = "spawn,librewolf --private-window"
+"SUPER+Shift+F"          = "spawn,$helper/file-manager.sh"
+"SUPER+Shift+Alt+F"      = "spawn,$helper/file-manager.sh --cwd"
+"SUPER+Shift+M"          = "spawn,spotify"
+"SUPER+Shift+Alt+M"      = "spawn,foot -e cliamp"
+"SUPER+Shift+slash"      = "spawn,$helper/password.sh"
+"SUPER+Shift+Q"          = "spawn,$helper/calculator.sh"
+"SUPER+Shift+D"          = "spawn,foot -e lazydocker"
+"SUPER+Shift+T"          = "spawn,foot -e btop"
+"SUPER+Shift+N"          = "spawn,foot -e nvim"
+"SUPER+Shift+C"          = "spawn,$helper/calendar.sh"
+"SUPER+Shift+E"          = "spawn,xdg-open mailto:"
+"SUPER+Shift+Alt+E"      = "spawn,xdg-open mailto:"
+"SUPER+Shift+A"          = "spawn,xdg-open https://chatgpt.com"
+"SUPER+Shift+Alt+A"      = "spawn,xdg-open https://grok.com"
+"SUPER+Shift+G"          = "spawn,signal-desktop"
+"SUPER+Shift+P"          = "spawn,xdg-open https://photos.google.com"
+"SUPER+Shift+S"          = "spawn,xdg-open https://maps.google.com"
+"SUPER+Shift+Alt+G"      = "spawn,xdg-open https://web.whatsapp.com"
+"SUPER+Shift+Ctrl+G"     = "spawn,xdg-open https://messages.google.com/web"
+"SUPER+Shift+O"          = "spawn,obsidian"
+"SUPER+Shift+W"          = "spawn,foot -e nvim ~/notes"
+"SUPER+Shift+X"          = "spawn,xdg-open https://x.com"
+"SUPER+Shift+Alt+X"      = "spawn,xdg-open https://x.com/compose/post"
+"SUPER+Shift+Y"          = "spawn,xdg-open https://youtube.com"
+
+# =============================================================================
+#  Clipboard (Omarchy uses wtype for Super-level copy/paste)
+# =============================================================================
+"SUPER+A"                = "spawn,wtype -M ctrl -k a -m ctrl"
+"SUPER+C"                = "spawn,wtype -M ctrl -k c -m ctrl"
+"SUPER+X"                = "spawn,wtype -M ctrl -k x -m ctrl"
+"SUPER+V"                = "spawn,wtype -M ctrl -k v -m ctrl"
+"SUPER+Ctrl+V"           = "spawn,$helper/clipboard.sh"
+
+# =============================================================================
+#  Capture
+# =============================================================================
+"SUPER+Shift+Z"          = "spawn,$helper/screenshot.sh region"
+"SUPER+Ctrl+Alt+C"       = "spawn,$helper/screenshot.sh region"
+"Alt+Print"              = "spawn,$helper/record.sh toggle"
+"SUPER+Print"            = "spawn,$helper/screenshot.sh color"
+"SUPER+Ctrl+Print"       = "spawn,$helper/screenshot.sh ocr"
+
+# =============================================================================
+#  Notifications (swaync)
+# =============================================================================
+"SUPER+comma"            = "spawn,$helper/notification.sh act"
+"SUPER+Shift+comma"      = "spawn,swaync-client -C"
+"SUPER+Ctrl+comma"       = "spawn,swaync-client -t -sw"
+"SUPER+Alt+comma"        = "spawn,swaync-client -c"
+"SUPER+Shift+Alt+comma"  = "spawn,swaync-client -H"
+"SUPER+Ctrl+Alt+comma"   = "spawn,swaync-client -dnd"
+
+# =============================================================================
+#  Style and toggles
+# =============================================================================
+"SUPER+Ctrl+T"           = "spawn,$helper/theme.sh"
+"SUPER+Ctrl+W"           = "spawn,$helper/wallpaper.sh"
+"SUPER+BackSpace"        = "setoption,unfocused_opacity,0.92"
+"SUPER+Ctrl+BackSpace"   = "setoption,border_radius,0"
+"SUPER+Ctrl+I"           = "spawn,$helper/idle.sh toggle"
+"SUPER+Ctrl+Delete"      = "spawn,$helper/laptop-display.sh toggle"
+"SUPER+Ctrl+Alt+Delete"  = "spawn,$helper/laptop-display.sh mirror"
+"SUPER+Shift+Space"      = "spawn,$helper/bar-toggle.sh"
+"SUPER+Shift+BackSpace"  = "togglegaps"
+"SUPER+Ctrl+Alt+F"       = "spawn,$helper/full-desktop.sh"
+
+# =============================================================================
+#  Notices
+# =============================================================================
+"SUPER+Ctrl+Alt+T"       = "spawn,$helper/notice.sh time"
+"SUPER+Ctrl+Alt+B"       = "spawn,$helper/notice.sh battery"
+"SUPER+Ctrl+Alt+W"       = "spawn,$helper/notice.sh weather"
+
+# =============================================================================
+#  Mouse and axis bindings
+# =============================================================================
+[mousebind.default]
+# Left/right drag are compositor actions. Do NOT bind bare `btn_middle`:
+# applications need it (close browser tab, paste primary selection, autoscroll).
+# Maximise stays on Super+Alt+F.
+"SUPER+btn_left"         = "moveresize,curmove"
+"SUPER+btn_right"        = "moveresize,curresize"
+
+[axisbind.default]
+# Always switch tags, even when the neighbouring tag is empty. The
+# `_have_client` variants made Super+scroll feel dead on empty tags.
+"SUPER+UP"               = "viewtoleft"
+"SUPER+DOWN"             = "viewtoright"
+"SUPER+Alt+UP"           = "groupfocus,prev"
+"SUPER+Alt+DOWN"         = "groupfocus,next"
+
+# =============================================================================
+#  Monitor: native resolution at the panel's highest refresh rate
+# =============================================================================
+#  HDMI-A-1 (Sceptre P30) advertises 2560x1080 at 60/120/144/165/190 Hz.
+#  Pin the fastest mode; the compositor falls back if the cable/GPU cannot
+#  sustain it. Keep scale 1.0 so the bar is exactly 32 physical pixels.
+[[rule.monitor_rule]]
+name = "HDMI-A-1"
+width = 2560
+height = 1080
+refresh = 190.0
+x = 0
+y = 0
+scale = 1.0
+
+# =============================================================================
+#  Monocle gives each focused app the full work area below the top bar.
+# =============================================================================
+[[rule.tag_rule]]
+id = 1
+layout_name = "monocle"
+
+[[rule.tag_rule]]
+id = 2
+layout_name = "monocle"
+
+[[rule.tag_rule]]
+id = 3
+layout_name = "monocle"
+
+[[rule.tag_rule]]
+id = 4
+layout_name = "monocle"
+
+# =============================================================================
+#  Window rules
+# =============================================================================
+[[rule.window_rule]]
+app_id = "mpv"
+is_floating = 1
+width = 1280
+height = 720
+
+[[rule.window_rule]]
+app_id = "librewolf"
+is_floating = 0
+
+[[rule.window_rule]]
+app_id = "firefox"
+is_floating = 0
+
+[[rule.window_rule]]
+app_id = "org.gnome.Nautilus"
+is_floating = 0
+
+# LibreWolf reports this app id on Wayland (StartupWMClass in its desktop
+# entry) and should participate in Mango's normal tiling layouts.
+[[rule.window_rule]]
+app_id = "librewolf"
+is_floating = 0
+
+[[rule.window_rule]]
+app_id = "pavucontrol"
+is_floating = 1
+width = 720
+height = 520
+
+[[rule.window_rule]]
+app_id = "blueman-manager"
+is_floating = 1
+width = 720
+height = 560
+
+[[rule.window_rule]]
+app_id = "nwg-displays"
+is_floating = 1
+width = 980
+height = 720
+
+[[rule.window_rule]]
+app_id = "imv"
+is_floating = 1
+width = 1280
+height = 720
+
+# Kitty should stay on the tag where it is opened, not appear across tags.
+[[rule.window_rule]]
+app_id = "kitty"
+is_global = 0
+
+# =============================================================================
+#  Layer rules: rofi is sharp, instant and unshadowed
+# =============================================================================
+[[rule.layer_rule]]
+layer_name = "rofi"
+no_animation = 1
+no_blur = 1
+no_shadow = 1
+
+[[rule.layer_rule]]
+layer_name = "swaync-notification-window"
+no_animation = 1
+no_blur = 1
+no_shadow = 1
+
+[[rule.layer_rule]]
+layer_name = "swaync-control-center"
+no_animation = 1
+no_blur = 1
+no_shadow = 1
+
+[[rule.layer_rule]]
+layer_name = "mango-bar"
+no_animation = 1
+no_blur = 1
+no_shadow = 1
+
+[[rule.layer_rule]]
+layer_name = "mangobar"
+no_animation = 1
+no_blur = 1
+no_shadow = 1
+
+[[rule.layer_rule]]
+layer_name = "waybar"
+no_animation = 1
+no_blur = 1
+no_shadow = 1

@@ -1,0 +1,98 @@
+/* Monochrome Mango bar style for mangobar (transferred from bar.toml palette) */
+* {
+    font-family: "Iosevka Nerd Font Mono";
+    font-size: 13px;
+    font-weight: normal;
+    color: #aaaaaa;
+    background-color: #000000;
+    padding: 0px 8px;
+    margin: 0px 2px;
+    border-radius: 0px;
+}
+
+#bar {
+    background-color: #000000;
+    margin: 0px 0px;
+    padding: 0px 6px;
+}
+
+#tags {
+    padding: 0px 6px;
+    margin: 0px 2px;
+    background-color: #000000;
+    color: #aaaaaa;
+}
+
+#tags.active {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+#tags.occupied {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+#tags.empty {
+    background-color: #000000;
+    color: #aaaaaa;
+}
+
+#tags.urgent {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+#clock {
+    background-color: #000000;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+#network {
+    background-color: #000000;
+    color: #aaaaaa;
+}
+
+#network.disconnected {
+    background-color: #000000;
+    color: #aaaaaa;
+}
+
+/* mangobar uses #volume for the pulseaudio module */
+#volume {
+    background-color: #000000;
+    color: #aaaaaa;
+}
+
+#battery {
+    background-color: #000000;
+    color: #aaaaaa;
+}
+
+#custom-bluetooth {
+    background-color: #000000;
+    color: #aaaaaa;
+}
+
+#tray {
+    background-color: #000000;
+    padding: 0px 10px;
+    margin: 0px 0px;
+}
+
+menu {
+    background-color: #000000;
+    color: #ffffff;
+    border-radius: 0px;
+}
+
+menuitem {
+    color: #ffffff;
+    background-color: #000000;
+}
+
+menuitem:hover {
+    color: #000000;
+    background-color: #ffffff;
+}

@@ -1,0 +1,63 @@
+{
+  // Mangobar config for MangoWM - transferred from ~/.config/mango/bar.toml
+  "layer": "top",
+  "height": 32,
+  "buffer-scale": 1,
+
+  "modules-left": [
+    "workspaces"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "network",
+    "pulseaudio",
+    "battery",
+    "custom/bluetooth",
+    "tray"
+  ],
+
+  "workspaces": {
+    "hide-empty": false,
+    "tag-names": ["01", "02", "03", "04"],
+    "overview-label": "OVR",
+    "on-click": "activate",
+    "on-click-right": "toggle"
+  },
+
+  "clock": {
+    "format": "{:%a %d %b  %H:%M}"
+  },
+
+  "network": {
+    "format": "net {ifname}",
+    "format-wifi": "net {ssid}",
+    "format-ethernet": "net {ifname}",
+    "format-disconnected": "net down"
+  },
+
+  "pulseaudio": {
+    "format": "vol {volume}%",
+    "format-muted": "vol mute",
+    "scroll-step": 5,
+    "max-volume": 150,
+    "on-click": "pamixer -t"
+  },
+
+  "battery": {
+    "format": "bat {percent}%",
+    "hide-on-ac": false
+  },
+
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  },
+
+  "custom/bluetooth": {
+    "format": "bt {}",
+    "exec": "~/.config/mango/scripts/bluetooth-status.sh",
+    "interval": 10
+  }
+}

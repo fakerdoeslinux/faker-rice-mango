@@ -1,0 +1,3 @@
+-- Keybinds live in dms/binds-user.lua (custom Omarchy layout).
+-- This file is intentionally empty so the stock DMS bindings do not
+-- double-bind keys. Running `dms setup --stock-binds` restores the stock set.

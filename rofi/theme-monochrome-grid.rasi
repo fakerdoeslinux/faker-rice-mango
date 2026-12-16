@@ -1,0 +1,29 @@
+/* Grid variant for app launcher (Super+Alt+Space) - same monochrome theme */
+@import "~/.config/rofi/theme-monochrome.rasi"
+
+window {
+    width: 760px;
+}
+
+listview {
+    columns: 4;
+    lines: 6;
+    layout: vertical;
+    fixed-columns: true;
+    spacing: 0px;
+    padding: 8px;
+}
+
+element {
+    padding: 10px 8px;
+    orientation: vertical;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+}
+
+element-icon {
+    size: 0px;
+}

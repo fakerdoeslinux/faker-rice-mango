@@ -1,0 +1,137 @@
+/* Monochrome black & white theme (matched to user's existing Mango/Waybar top bar) */
+@define-color bg    #000000;
+@define-color fg    #ffffff;
+@define-color dim   #aaaaaa;
+@define-color mid   #666666;
+@define-color brblk #333333;
+@define-color white #ffffff;
+
+* {
+    font-family: "Iosevka Nerd Font Mono", monospace;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: @bg;
+    color: @fg;
+    border-bottom: 1px solid #222222;
+}
+
+#workspaces button {
+    padding: 0 6px;
+    margin: 2px 1px;
+    color: @dim;
+    background: transparent;
+    border-bottom: 2px solid transparent;
+    border-radius: 0px;
+}
+#workspaces button.active {
+    color: #000000;
+    background: @white;
+    border-bottom: 2px solid @white;
+    border-radius: 0px;
+}
+#workspaces button.empty {
+    color: #777777;
+}
+#workspaces button.empty.active {
+    color: #000000;
+    background: @white;
+    border-bottom: 2px solid @white;
+}
+#workspaces button.urgent {
+    background-color: @white;
+    color: #000000;
+}
+
+button:hover {
+    background: inherit;
+    box-shadow: inset 0 -2px #ffffff;
+}
+
+#clock,
+#custom-sep,
+#battery,
+#cpu,
+#memory,
+#disk,
+#network,
+#wireplumber,
+#mpris,
+#tray {
+    padding: 0 8px;
+    color: @dim;
+}
+
+#custom-sep {
+    color: @brblk;
+    padding: 0 4px;
+}
+
+#clock {
+    color: @white;
+    font-weight: 700;
+}
+
+#wireplumber {
+    color: @dim;
+}
+
+#wireplumber.muted {
+    color: @mid;
+}
+
+#mpris {
+    color: @white;
+}
+
+#battery {
+    color: @dim;
+}
+
+#disk {
+    color: @dim;
+}
+
+#memory {
+    color: @dim;
+}
+
+#cpu {
+    color: @dim;
+}
+
+#network {
+    color: @dim;
+}
+
+#network.disconnected {
+    color: @white;
+    background-color: #222222;
+}
+
+#tray {
+    background-color: transparent;
+    padding-right: 10px;
+}
+
+#custom-arch {
+    font-size: 14px;
+    color: @white;
+    padding-left: 6px;
+    padding-right: 4px;
+}
+
+#custom-cpucat {
+    font-family: "Waycat", monospace;
+    font-size: 20px;
+    font-weight: bold;
+    color: @white;
+    padding-left: 8px;
+    padding-right: 8px;
+}

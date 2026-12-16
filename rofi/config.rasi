@@ -1,0 +1,14 @@
+configuration {
+    modi: "drun,run";
+    show-icons: false;
+    drun-display-format: "{name}";
+    font: "JetBrainsMono Nerd Font 11";
+    disable-history: false;
+    sidebar-mode: false;
+    hover-select: false;
+    click-to-exit: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+}
+
+@theme "~/.config/rofi/theme-monochrome.rasi"

@@ -1,0 +1,35 @@
+# =============================================================================
+#  Monochrome Mango bar — ~/.config/mango/bar.toml
+# =============================================================================
+#  The palette is deliberately tiny: #000000, #111111, #222222, #aaaaaa,
+#  #ffffff. Nothing else is permitted by the theme.
+# =============================================================================
+
+[bar]
+height        = 32
+font_family   = "Iosevka Nerd Font Mono"
+font_size     = 13.0
+tag_count     = 4
+padding       = 12
+module_gap    = 14
+timezone      = "America/Chicago"
+clock_format  = "%a %d %b  %H:%M"
+# auto: try the native mango-rs socket, then upstream `mmsg`, then a static
+# bar. Force one with: auto | native | mango | static
+backend       = "auto"
+show_network  = true
+show_volume   = true
+show_battery  = true
+show_bluetooth = true
+tag_labels    = ["01", "02", "03", "04"]
+
+[colors]
+background = "#000000"
+foreground = "#ffffff"
+muted      = "#aaaaaa"
+dim        = "#222222"
+active_bg  = "#ffffff"
+active_fg  = "#000000"
+border     = "#222222"
+urgent     = "#ffffff"
+module     = "#aaaaaa"
