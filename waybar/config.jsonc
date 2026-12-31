@@ -5,18 +5,12 @@
         "custom/sep",
         "mpris"
     ],
-    "modules-center": [],
+    "modules-center": [
+        "clock"
+    ],
 
     "modules-right": [
         "wireplumber",
-        "custom/sep",
-        "cpu",
-        "custom/sep",
-        "memory",
-        "custom/sep",
-        "disk",
-        "custom/sep",
-        "clock",
         "custom/sep",
         "tray"
     ],
@@ -60,7 +54,9 @@
     },
 
     "clock": {
-        "format-alt": "{:%Y-%m-%d}"
+        "format": "{:%H:%M  %-m/%-d/%y}",
+        "format-alt": "{:%-m/%-d/%y  %H:%M}",
+        "tooltip-format": "{:%A, %B %-d, %Y}"
     },
 
     "cpu": {
@@ -101,4 +97,3 @@
         "interval": "once"
     }
 }
-```
