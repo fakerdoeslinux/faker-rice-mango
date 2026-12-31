@@ -18,6 +18,25 @@ scratchpad_color   = 0xaaaaaaff
 global_color       = 0xffffffff
 maximized_screen_color = 0xffffffff
 
+# --- Tab bar / group bar (monocle & grouped window switcher) -----------------
+tab_bar_decorate_font_desc        = "Iosevka Nerd Font SemiBold 12"
+tab_bar_decorate_bg_color         = 0x0e0e0eff
+tab_bar_decorate_fg_color         = 0x888888ff
+tab_bar_decorate_focus_bg_color   = 0x222222ff
+tab_bar_decorate_focus_fg_color   = 0xffffffff
+tab_bar_decorate_border_color     = 0x2a2a2aff
+tab_bar_decorate_border_width     = 1
+tab_bar_decorate_corner_radius    = 0
+
+group_bar_decorate_font_desc      = "Iosevka Nerd Font SemiBold 12"
+group_bar_decorate_bg_color       = 0x0e0e0eff
+group_bar_decorate_fg_color       = 0x888888ff
+group_bar_decorate_focus_bg_color = 0x222222ff
+group_bar_decorate_focus_fg_color = 0xffffffff
+group_bar_decorate_border_color   = 0x2a2a2aff
+group_bar_decorate_border_width   = 1
+group_bar_decorate_corner_radius  = 0
+
 # --- Sharp geometry ----------------------------------------------------------
 border_radius      = 0
 no_radius_when_single = true
